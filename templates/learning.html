@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Hub - GestureGate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark"><span></span></span><span>GestureGate</span></a>
+      <a class="back-button" href="{{ url_for('home') }}">&larr; Back to Scanner</a>
+    </header>
+  </div>
+
+  <main class="page-shell learning-main">
+    <div class="page-title-row">
+      <div><span class="eyebrow">LEARNING HUB</span><h1>Explore courses</h1></div>
+      <div class="search-box">
+        <input id="courseSearch" type="search" placeholder="Search courses..." aria-label="Search courses">
+      </div>
+    </div>
+
+    <section class="course-grid" id="courseGrid">
+      <article class="course-card" data-course="python programming">
+        <span class="course-type">PROGRAMMING</span><h2>Python Programming</h2>
+        <p>Learn variables, functions, loops and practical Python problem solving.</p>
+        <div class="course-footer"><span class="difficulty">Beginner</span><button class="course-button" data-course-name="Python Programming">Start Learning</button></div>
+      </article>
+      <article class="course-card" data-course="web development">
+        <span class="course-type">FRONTEND</span><h2>Web Development</h2>
+        <p>Build responsive websites using HTML, CSS and JavaScript.</p>
+        <div class="course-footer"><span class="difficulty">Beginner</span><button class="course-button" data-course-name="Web Development">Start Learning</button></div>
+      </article>
+      <article class="course-card" data-course="artificial intelligence">
+        <span class="course-type">AI FOUNDATIONS</span><h2>Artificial Intelligence</h2>
+        <p>Understand intelligent agents, machine learning and responsible AI.</p>
+        <div class="course-footer"><span class="difficulty">Intermediate</span><button class="course-button" data-course-name="Artificial Intelligence">Start Learning</button></div>
+      </article>
+      <article class="course-card" data-course="data structures">
+        <span class="course-type">COMPUTER SCIENCE</span><h2>Data Structures</h2>
+        <p>Study arrays, lists, stacks, queues, trees and efficient algorithms.</p>
+        <div class="course-footer"><span class="difficulty">Intermediate</span><button class="course-button" data-course-name="Data Structures">Start Learning</button></div>
+      </article>
+      <article class="course-card" data-course="machine learning">
+        <span class="course-type">DATA SCIENCE</span><h2>Machine Learning</h2>
+        <p>Explore training data, models, evaluation and real-world predictions.</p>
+        <div class="course-footer"><span class="difficulty">Advanced</span><button class="course-button" data-course-name="Machine Learning">Start Learning</button></div>
+      </article>
+      <article class="course-card" data-course="cybersecurity">
+        <span class="course-type">SECURITY</span><h2>Cybersecurity</h2>
+        <p>Learn threats, secure coding, authentication and digital safety.</p>
+        <div class="course-footer"><span class="difficulty">Intermediate</span><button class="course-button" data-course-name="Cybersecurity">Start Learning</button></div>
+      </article>
+    </section>
+    <p class="no-results" id="noResults">No courses match your search.</p>
+
+    <section class="lesson-panel" id="lessonPanel" aria-live="polite">
+      <button class="back-button" id="closeLesson" type="button">Close lesson</button>
+      <h2 id="lessonTitle">Course lesson</h2>
+      <p id="lessonDescription"></p>
+      <h3>Key concepts</h3>
+      <ul id="lessonPoints"></ul>
+
+      <div class="quiz" id="quiz">
+        <h3>Quick quiz</h3>
+        <p id="quizQuestion"></p>
+        <div id="quizOptions"></div>
+        <button class="course-button" id="submitQuiz" type="button">Check answer</button>
+        <div class="quiz-score" id="quizScore" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/pages.js') }}"></script>
+</body>
+</html>

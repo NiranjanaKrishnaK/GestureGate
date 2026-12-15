@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Assistant - GestureGate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+</head>
+<body class="chat-page">
+  <header class="chat-shell">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark"><span></span></span><span>AI Chat Assistant</span></a>
+    <a class="back-button" href="{{ url_for('home') }}">&larr; Back to Scanner</a>
+  </header>
+
+  <main class="chat-main">
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="message assistant">Hello! I am a local demonstration assistant. Ask me about Python, JavaScript, AI, or general study topics.</div>
+    </div>
+    <div class="typing message assistant" id="typingIndicator" aria-label="Assistant is typing">
+      <span></span><span></span><span></span>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" autocomplete="off" placeholder="Type a question..." aria-label="Chat message">
+      <button type="submit">Send</button>
+      <button class="clear-chat" id="clearChat" type="button">Clear</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/pages.js') }}"></script>
+</body>
+</html>

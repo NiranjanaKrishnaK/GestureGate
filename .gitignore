@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.coverage
+.vscode/
+.DS_Store
+
+# Unused Teachable Machine model artifacts
+model/
+new model/
+weights.bin
+model.json
+metadata.json

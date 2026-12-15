@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>GestureGate - AI Gesture Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-glow"></div>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="GestureGate scanner">
+      <span class="brand-mark"><span></span></span>
+      <span>GestureGate</span>
+    </a>
+    <div class="nav-links">
+      <a href="#scanner">Scanner</a>
+      <a href="#gestures">Gestures</a>
+      <a href="#how-it-works">How it works</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="scanner-page" id="scanner">
+      <div class="scanner-intro">
+        <span class="eyebrow">SECURE • TOUCH-FREE • AI-POWERED</span>
+        <h1>Gesture <span>authentication</span></h1>
+        <p>Face the camera and hold an open palm or closed fist to continue.</p>
+      </div>
+
+      <section class="scanner-card" aria-label="Automatic gesture scanner">
+        <div class="scanner-heading">
+          <div class="scanner-title">
+            <span class="status-dot" id="scannerDot"></span>
+            <strong>Live hand scanner</strong>
+          </div>
+          <span class="live-label" id="scannerState">INITIALISING</span>
+        </div>
+        <div class="camera-window" id="cameraWindow">
+          <div id="webcamContainer"><img id="cameraStream" alt="Live webcam feed with MediaPipe hand landmarks"></div>
+          <div class="scanner-grid"></div>
+          <div class="scan-line" id="scanLine"></div>
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <div class="camera-icon">&#9634;</div>
+            <strong>Initialising camera...</strong>
+            <span>Allow camera access when prompted</span>
+          </div>
+          <div class="frame-corners" aria-hidden="true"></div>
+        </div>
+        <div class="scanner-result">
+          <div class="result-status">
+            <span class="result-label">SCANNER STATUS</span>
+            <strong id="scannerMessage" role="status" aria-live="polite">Initialising camera...</strong>
+          </div>
+          <div class="result-readout">
+            <div class="predicted-readout">
+              <span class="result-label">CURRENT GESTURE CLASS</span>
+              <strong id="gestureOutput">Waiting for gesture</strong>
+            </div>
+            <div class="confidence-readout">
+              <span class="result-label">OPEN_PALM RULE SCORE</span>
+              <strong id="openPalmConfidence">--%</strong>
+            </div>
+            <div class="confidence-readout">
+              <span class="result-label">CLOSED_FIST RULE SCORE</span>
+              <strong id="closedFistConfidence">--%</strong>
+            </div>
+            <div class="confidence-readout">
+              <span class="result-label">NO_GESTURE RULE SCORE</span>
+              <strong id="noGestureConfidence">--%</strong>
+            </div>
+          </div>
+          <div class="scanner-meta">
+            <span>PYTHON GESTURE ENGINE <b id="modelStatus">Waiting</b></span>
+            <span>CAMERA <b id="cameraStatus">Initialising</b></span>
+          </div>
+          <div class="scanner-debug" aria-live="polite">
+            <span>FRAMES <b id="consecutiveOutput">0 / 10</b></span>
+            <span>THRESHOLD <b id="thresholdOutput">65%</b></span>
+            <span>NAVIGATION <b id="navigationEligibility">Not eligible</b></span>
+            <span class="pose-warning">LANDMARK STATUS <b id="poseWarning">Waiting for hand landmarks.</b></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="scanner-instructions">
+        <span class="instruction-icon" aria-hidden="true">&#10022;</span>
+        <p><strong>How to scan</strong> — Keep your arm and hand visible; hold an open palm or closed fist steady until it is confirmed.</p>
+      </div>
+      <p class="model-limitation">Python uses MediaPipe hand landmarks and geometric rules; the displayed scores are heuristic, not trained-model probabilities. Unclear hand shapes are classified as No_Gesture and never navigate.</p>
+    </section>
+
+    <section class="gesture-section" id="gestures">
+      <div class="section-heading">
+        <span class="eyebrow">GESTURE DESTINATIONS</span>
+        <h2>Two gestures. Two destinations.</h2>
+      </div>
+      <div class="gesture-grid">
+        <article class="gesture-card">
+          <div class="gesture-icon palm-icon" aria-hidden="true">&#9995;</div>
+          <div>
+            <span>CLASS 01</span>
+            <h3>Open Palm</h3>
+            <p>Open your palm to access learning resources.</p>
+          </div>
+          <a href="{{ url_for('learning') }}">Learning Hub <b>&rarr;</b></a>
+        </article>
+        <article class="gesture-card">
+          <div class="gesture-icon fist-icon" aria-hidden="true">&#9994;</div>
+          <div>
+            <span>CLASS 02</span>
+            <h3>Closed Fist</h3>
+            <p>Make a fist to access the chatbot.</p>
+          </div>
+          <a href="{{ url_for('chatbot') }}">AI Chat Assistant <b>&rarr;</b></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">AUTOMATIC SCANNING</span>
+        <h2>From gesture to destination</h2>
+      </div>
+      <div class="steps-grid">
+        <article><span>01</span><h3>Allow camera access</h3><p>The scanner initialises automatically when this page opens.</p></article>
+        <article><span>02</span><h3>Hold a gesture</h3><p>Show your palm or fist clearly in the camera frame.</p></article>
+        <article><span>03</span><h3>Wait for confirmation</h3><p>Python checks the gesture score over ten consecutive frames.</p></article>
+        <article><span>04</span><h3>Continue automatically</h3><p>A confirmed gesture opens its matching page.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/gesture-config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
